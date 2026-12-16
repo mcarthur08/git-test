@@ -39,13 +39,15 @@ service cloud.firestore {
       allow write: if isLeader();
     }
 
-    // Cheers: one per sender per person (id "<to>_<from>"); only the sender writes it.
+    // Emoji reactions (kept in "cheers"): one per sender per person (id "<to>_<from>"); only the
+    // sender writes it. The app shows each for 24 hours, then the sender can leave a new one.
     match /cheers/{id} {
       allow read: if signedIn();
       allow create, update: if signedIn() && request.resource.data.from == request.auth.uid
         && id == request.resource.data.to + '_' + request.auth.uid
         && request.resource.data.keys().hasOnly(['to', 'from', 'kind', 'at'])
-        && request.resource.data.kind in ['pray', 'fire'];
+        && request.resource.data.kind in ['pray', 'fire', 'clap', 'heart', 'strong', 'party']
+        && request.resource.data.at is string;
       allow delete: if signedIn() && (resource.data.from == request.auth.uid || isLeader());
     }
 
@@ -82,6 +84,16 @@ service cloud.firestore {
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid
         && id == request.resource.data.msg + '_' + request.auth.uid
         && request.resource.data.keys().hasOnly(['msg', 'uid', 'at']);
+    }
+
+    // Chapters ticked in days not yet complete: { days: { "<day>": [chapter index, ...] }, at }.
+    // Only the owner reads or writes it; finished days are still kept in players/<uid>.done.
+    match /chapters/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['days', 'at'])
+        && request.resource.data.days is map && request.resource.data.days.size() <= 70
+        && request.resource.data.at is string;
     }
 
     // Reading bookmark: the verse each person stopped at in the in-app reader. Only they read or write it.

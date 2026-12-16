@@ -1,28 +1,32 @@
-// Cheers and Victory Moment discussion replies (shared group only).
+// Emoji reactions and Victory Moment discussion replies (shared group only).
 import { getState, setState } from "@/store.js";
-import { CHEER_KINDS } from "@/lib/data.js";
+import { REACTIONS, myReaction } from "@/lib/reactions.js";
 import { toast } from "./ui.js";
 
-export async function toggleCheer(to, kind) {
+// One reaction per friend, showing for 24 hours. Tapping your live reaction again takes it back;
+// tapping another emoji swaps it without restarting the 24 hours. After that you can react again.
+export async function react(to, kind) {
   const s = getState();
-  if (s.mode !== "shared" || !s.uid) {
+  if (s.mode !== "shared" || !s.uid || !(kind in REACTIONS)) {
     return;
   }
   const id = `${to}_${s.uid}`;
-  const mine = s.cheers.find(c => c.to === to && c.from === s.uid);
-  const who = (s.players[to] || {}).alias || "them";
+  const mine = myReaction(s.cheers, to, s.uid);
+  const who = ((s.players[to] || {}).alias || "them").split(" ")[0];
+  setState({ reactFor: null });
   try {
     if (mine && mine.kind === kind) {
       await s.db.doc("cheers/" + id).delete();
-      toast(`Cheer removed`);
+      toast("Reaction removed");
     } else {
-      await s.db.doc("cheers/" + id).set({ to, from: s.uid, kind, at: new Date().toISOString() });
-      toast(`${CHEER_KINDS[kind]} Sent to ${who}`);
+      const at = mine ? mine.at : new Date().toISOString();
+      await s.db.doc("cheers/" + id).set({ to, from: s.uid, kind, at });
+      toast(`${REACTIONS[kind]} Sent to ${who}`);
     }
   } catch (e) {
     toast(
       e && e.code === "permission-denied"
-        ? "Cheers need the latest security rules (ask your leader)"
+        ? "Reactions need the latest security rules (ask your leader)"
         : "Couldn't send that. Try again."
     );
   }

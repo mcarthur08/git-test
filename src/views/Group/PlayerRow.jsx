@@ -3,11 +3,11 @@ import { setState } from "@/store.js";
 import { TEAM_COLORS } from "@/lib/data.js";
 import { teamIndex } from "@/lib/player.js";
 import { Bubble } from "@/components/ui/Avatar.jsx";
-import { cheerButtons } from "@/components/ui/CheerButtons.jsx";
+import { reactionControls } from "@/components/ui/Reactions.jsx";
 import { moveTeam, removePlayer } from "@/actions";
 import RecoverForm from "./RecoverForm.jsx";
 
-// One reader: avatar, tribe and streak, days read, and whatever this viewer is allowed to do (cheer, move, recover, remove).
+// One reader: avatar, tribe and streak, days read, and whatever this viewer is allowed to do (react, move, recover, remove).
 export default function PlayerRow({ p, s }) {
   const { me, config, mode, backend, canLead, isOwner, confirmRemove, recoverFor } = s;
   const teams = config.teams;
@@ -16,9 +16,9 @@ export default function PlayerRow({ p, s }) {
   const canMove = mode === "shared" && (backend === "firebase" ? canLead : isOwner);
   const canRecover = backend === "firebase" && canLead && !isMe;
   const recovering = recoverFor === p.id;
-  const cheers = cheerButtons(p, s);
+  const reactions = reactionControls(p, s);
   const actions = [
-    cheers && <Fragment key="ch">{cheers}</Fragment>,
+    reactions && <Fragment key="rx">{reactions}</Fragment>,
     canMove && (
       <select
         key="mv"

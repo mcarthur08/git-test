@@ -8,7 +8,7 @@ import ContinueCard from "./ContinueCard.jsx";
 import Hero from "./Hero.jsx";
 import ProgressSummary from "./ProgressSummary.jsx";
 import QuizNudge from "./QuizNudge.jsx";
-import CheersReceivedCard from "./CheersReceivedCard.jsx";
+import ReactionsReceivedCard from "./ReactionsReceivedCard.jsx";
 import CatchUpCard from "./CatchUpCard.jsx";
 import TripCard from "./TripCard.jsx";
 import ProgressDetails from "./ProgressDetails.jsx";
@@ -46,7 +46,7 @@ export default function Today() {
       <ProgressSummary s={s} />
       <InstallCard />
       <QuizNudge me={me} />
-      <CheersReceivedCard />
+      <ReactionsReceivedCard />
       <CatchUpCard s={s} target={target} behind={behind} readOnly={readOnly} />
       <TripCard n={s.n} />
       <ProgressDetails s={s} behind={behind} target={target} readOnly={readOnly} />

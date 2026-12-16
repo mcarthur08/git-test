@@ -5,8 +5,9 @@ import { stats, dayDate, fmtQuiz } from "@/lib/player.js";
 import { Icon } from "@/components/ui/Icon.jsx";
 import { openReader, toggleDay, startQuiz } from "@/actions";
 import { selectDay } from "./selectDay.js";
+import ChapterChecks from "./ChapterChecks.jsx";
 
-// The selected day: read it, check it off, or quiz yourself.
+// The selected day: tick its chapters, read it, mark it all read, or quiz yourself.
 export default function DayDetail({ day }) {
   const { me, config, readOnly } = useStore();
   const sel = PLAN[day - 1];
@@ -28,15 +29,16 @@ export default function DayDetail({ day }) {
         </div>
         <span className={`chip sec sec-${sel.sec}`}>{SECTIONS[sel.sec]}</span>
       </div>
+      <ChapterChecks day={sel.day} />
       <div className="row">
         <button
           className={"btn " + (isDone ? "done-state" : "go")}
           disabled={readOnly}
           onClick={e => toggleDay(sel.day, e.currentTarget)}
         >
-          <Icon k="check" /> {isDone ? "Read · tap to undo" : "I read this"}
+          <Icon k="check" /> {isDone ? "Read · tap to undo" : "Mark all read"}
         </button>
-        <button className="btn" onClick={() => openReader(sel.day)}>
+        <button className="btn" onClick={() => openReader(sel.day, "plan")}>
           <Icon k="book" /> Read here
         </button>
         {isDone ? (

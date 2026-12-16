@@ -433,7 +433,6 @@ export const TABS = [
 export const NAV_TABS = ["today", "journey", "group", "victories", "me"];
 export const CHAT_MAX = 500; // characters per chat message
 
-export const CHEER_KINDS = { pray: "🙏", fire: "🔥" };
 export const RD_SIZES = [0.95, 1.05, 1.15, 1.28, 1.42, 1.6];
 
 /* ---------- Journey to the Passover ---------- */
@@ -659,6 +658,23 @@ export const STOPS = [
 // features (1.2, 1.3…) and the last for bug fixes (1.2.1). The popup waits until `from`
 // (local time), then shows once per device to anyone who hasn't seen that version.
 export const RELEASES = [
+  {
+    v: "1.5",
+    from: "2026-12-17T06:00",
+    title: "Chapter by chapter",
+    items: [
+      [
+        "plan",
+        "Tick off each chapter",
+        "The plan now lists every chapter with its own checkbox. Read a chapter here or in your own Bible and tick it. A day is done when all its chapters are."
+      ],
+      [
+        "flame",
+        "Emoji reactions",
+        "On the Group tab, tap React to send 🙏 🔥 👏 ❤️ 💪 or 🎉. Each reaction shows for 24 hours, then you can send another."
+      ]
+    ]
+  },
   {
     v: "1.4",
     from: "2026-10-30T06:00",
