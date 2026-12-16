@@ -18,7 +18,9 @@ let state = {
   isOwner: false,
   readOnly: false,
   writeError: null,
-  cheers: [],
+  cheers: [], // emoji reactions (cheers/<to>_<from>), see lib/reactions.js
+  reactFor: null, // the reader whose emoji tray is open on the Group tab
+  partial: {}, // chapters checked in days not yet complete, see lib/chapters.js
   replies: [],
   messages: [],
   reports: [],

@@ -9,6 +9,7 @@ import { Frame } from "@/components/ui/Avatar.jsx";
 import { toast, confetti, queueReveal } from "./ui.js";
 import { setTab } from "./navigation.js";
 import { saveMe } from "./saving.js";
+import { clearDayChapters } from "./chapterChecks.js";
 
 export function toggleDay(day, el) {
   const s = getState();
@@ -19,6 +20,7 @@ export function toggleDay(day, el) {
   if (done[day]) {
     const prev = done[day];
     delete done[day];
+    clearDayChapters(day);
     applyDone(done, el);
     toast(`Day ${day} marked as not read`, {
       label: "Undo",

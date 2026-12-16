@@ -1081,35 +1081,79 @@ details.more[open] summary > svg {
   gap: 8px;
 }
 
-/* Cheers, discussion, recap */
-.cheers {
+/* Reactions, discussion, recap */
+.rx {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+}
+.rx-btn.on {
+  border-color: var(--gold);
+}
+.rx-mine {
+  font-size: 1.1em;
+}
+.rx-tally {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rx-count {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-}
-.cheer {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+  gap: 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
   border: 1px solid var(--line);
-  background: rgba(0, 0, 0, 0.25);
-  font-size: 16px;
+  background: var(--surface-2);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.rx-count b {
+  font-size: 0.8rem;
+  color: var(--gold-hi);
+}
+.rx-tray {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  animation: rx-pop 0.25s var(--spring);
+}
+.rx-pick {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: none;
+  font-size: 22px;
   line-height: 1;
   cursor: pointer;
-  transition: transform 0.15s var(--spring), border-color 0.2s, background 0.2s;
+  transition: transform 0.15s var(--spring), background 0.2s;
 }
-.cheer:active {
-  transform: scale(0.88);
+.rx-pick:hover,
+.rx-pick:focus-visible {
+  background: var(--surface-2);
 }
-.cheer.on {
+.rx-pick:active {
+  transform: scale(0.85);
+}
+.rx-pick.on {
   border-color: var(--gold);
-  background: rgba(217, 174, 85, 0.18);
-  box-shadow: 0 0 10px -2px rgba(242, 213, 140, 0.6);
+  background: var(--surface-2);
 }
-.cheer-count {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--gold-hi);
+@keyframes rx-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
 }
 .cheer-card {
   display: flex;
@@ -1229,9 +1273,6 @@ details.more[open] summary > svg {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-}
-.prow-acts .cheers {
-  margin-right: auto;
 }
 
 /* Quiz */
@@ -3088,14 +3129,6 @@ code {
   font-size: 0.85rem;
   min-height: 44px;
 }
-.cheer {
-  width: 44px;
-  height: 44px;
-  font-size: 18px;
-}
-.cheer-count {
-  font-size: 0.85rem;
-}
 .linkish {
   min-height: 44px;
   display: inline-flex;
@@ -4133,4 +4166,122 @@ input[type="time"] {
   .play > * {
     width: min(100%, 520px);
   }
+}
+
+/* Plan: list of days with a checkbox per chapter */
+.pweeks {
+  display: grid;
+  gap: 18px;
+}
+.pdays {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.pday {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  scroll-margin-top: 140px;
+}
+.pday.today {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+.pday.done {
+  opacity: 0.85;
+}
+.pday-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.pday-head b {
+  font-family: var(--font-display);
+}
+.pday-count {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: var(--step--1);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.pday-count.ok {
+  color: var(--teal);
+}
+.pday-count svg {
+  width: 14px;
+  height: 14px;
+}
+.pday-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.pday-acts .linkish svg {
+  width: 15px;
+  height: 15px;
+  margin-right: 4px;
+}
+.chk-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 0.95rem var(--font-body);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s var(--spring);
+}
+.chk:active:not([disabled]) {
+  transform: scale(0.96);
+}
+.chk-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--muted);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.chk-box svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+.chk.on {
+  border-color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 14%, transparent);
+}
+.chk.on .chk-box {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #fff;
+}
+.tile-part {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  border-radius: 0 2px 2px 0;
+  background: var(--teal);
 }

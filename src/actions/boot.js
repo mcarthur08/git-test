@@ -1,6 +1,7 @@
 // Starting the app: Firebase (or solo mode), the Firestore listeners and the first render.
 import { getState, setState } from "@/store.js";
-import { TABS, CHEER_KINDS, DEFAULT_CONFIG } from "@/lib/data.js";
+import { TABS, DEFAULT_CONFIG } from "@/lib/data.js";
+import { isReaction } from "@/lib/reactions.js";
 import { lsGet } from "@/lib/util.js";
 import { normPlayer, normConfig, draftFrom, newDraft } from "@/lib/player.js";
 import { authMsg, ON_FIREBASE_HOST, cleanUrl } from "@/lib/account.js";
@@ -12,6 +13,7 @@ import { setAuth } from "./auth.js";
 import { client } from "./firebaseClient.js";
 import { markChatSeen, chatSeenStored } from "./chat.js";
 import { loadMark, takeRemoteMark } from "./bookmark.js";
+import { loadChapters, takeRemoteChapters } from "./chapterChecks.js";
 
 export async function startFirebase(cfg) {
   client.ns = (await import("firebase/compat/app")).default;
@@ -88,6 +90,7 @@ export function startLocal() {
     ...(me ? {} : { draft: newDraft() }),
     ...(tab ? { tab } : {})
   });
+  loadChapters();
   loadMark();
   if (me) {
     ensureTeam();
@@ -108,6 +111,16 @@ export function startShared(db, uid, perms) {
   });
   setState({ chatSeen: chatSeenStored() }); // read after uid is set: it's stored per account
   loadMark();
+  loadChapters();
+  // Chapters checked in unfinished days follow the account across devices.
+  db.doc("chapters/" + uid).onSnapshot(
+    snap => {
+      if (snap.exists) {
+        takeRemoteChapters(snap.data());
+      }
+    },
+    () => {}
+  );
   // The reading bookmark follows the account across devices.
   db.doc("bookmarks/" + uid).onSnapshot(
     snap => {
@@ -121,12 +134,7 @@ export function startShared(db, uid, perms) {
   db.collection("cheers").onSnapshot(
     snap => {
       setState({
-        cheers: snap.docs
-          .map(d => d.data())
-          .filter(
-            c =>
-              c && typeof c.to === "string" && typeof c.from === "string" && c.kind in CHEER_KINDS
-          )
+        cheers: snap.docs.map(d => d.data()).filter(isReaction)
       });
     },
     () => {}

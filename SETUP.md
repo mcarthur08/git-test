@@ -213,6 +213,12 @@ Only `npm run build` (the live deploy and GitHub Pages) uses the real project. `
 
 PR preview addresses change with each PR. Username sign-in always works there. Google and email-link sign-in need the preview address added under **Authentication › Settings › Authorized domains** in the test project.
 
+## Chapter check-offs and reactions
+
+- **Plan:** the full plan opens as a list of every day with one checkbox per chapter (a Calendar view is still there). Ticking the last chapter of a day completes the day. Partly-read days are kept in `chapters/<account>`, separate from the character, so they never block saving progress.
+- **Reactions:** on the Group tab, **React** sends one of six emojis (🙏 🔥 👏 ❤️ 💪 🎉). Each person can leave one reaction per friend; it shows for 24 hours, then they can send another. Reactions are stored in `cheers/<to>_<from>`.
+- Both need the latest `firestore.rules` published to the live project (step 5).
+
 ## Group chat (leaders)
 
 The group chat (the chat bubble at the top, next to the **?**) is one conversation for the whole group. It needs the latest `firestore.rules` published (step 5).

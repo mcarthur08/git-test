@@ -31,6 +31,18 @@ export default function Help() {
               <p className="muted" dangerouslySetInnerHTML={{ __html: d }} />
             </Tip>
           ))}
+          <Tip ic="plan" title="Tick off each chapter">
+            <p className="muted">
+              Open the full plan from Today. Every day lists its chapters; tick each one as you read
+              it, in the app or in your own Bible. A day counts once all its chapters are ticked.
+            </p>
+          </Tip>
+          <Tip ic="flame" title="Emoji reactions">
+            <p className="muted">
+              On the Group tab, tap <b>React</b> on someone and pick an emoji. It shows for 24
+              hours, then you can send them another.
+            </p>
+          </Tip>
           <Tip ic="target" title="Daily quiz">
             <p className="muted">
               After you check off a day, take the 7-question challenge on that reading: who said it,

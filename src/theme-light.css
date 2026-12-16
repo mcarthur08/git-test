@@ -106,7 +106,6 @@
 [data-theme="light"] .rv-list li,
 [data-theme="light"] .badge,
 [data-theme="light"] .tile .ck,
-[data-theme="light"] .cheer,
 [data-theme="light"] .replies li > div,
 [data-theme="light"] .qz-verse,
 [data-theme="light"] .rd-jump button,
@@ -154,7 +153,7 @@
 [data-theme="light"] .prow.me,
 [data-theme="light"] .roster li.me,
 [data-theme="light"] .msg.mine,
-[data-theme="light"] .cheer.on {
+[data-theme="light"] .rx-btn.on {
   background: var(--tint);
   border-color: var(--tint-line);
   box-shadow: none;
@@ -286,6 +285,8 @@
   box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--tc), 0 0 40px -6px var(--tc);
 }
 [data-theme="light"] .tile.done {
+  /* repeated here: the light theme's plain white .tile background would otherwise win */
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sc) 85%, #fff 15%), var(--sc));
   color: #fff;
   border-color: transparent;
 }
@@ -340,4 +341,8 @@
 [data-theme="light"] .rv-list li.rv-ver {
   background: none;
   border: 0;
+}
+[data-theme="light"] .tile.done .ck {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--sc);
 }
